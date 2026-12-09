@@ -1,4 +1,34 @@
-# ASV: códigos actuales del emisor, receptor y motores
+# Autonomous Surface Vehicle (ASV) — Embedded Control and Communications
+
+Academic research project involving an autonomous surface vehicle (ASV), with a distributed ESP32-based control system and a long-range radio link. The implementation documented here supports local remote control; autonomous navigation and live return telemetry are not demonstrated by this repository.
+
+## System architecture
+
+```mermaid
+flowchart LR
+    A[Web control interface] -->|Wi-Fi| B[ESP32 transmitter]
+    B -->|LoRa 433 MHz| C[ESP32 receiver]
+    C -->|UART| D[ESP32 motor controller]
+    D --> E[Motors]
+    F[Sensors] --> D
+```
+
+## Engineering focus
+
+- Integration of microcontrollers, radio modules, sensors and motor-control hardware.
+- ESP32, SX1278 LoRa, SPI and UART communications.
+- Embedded firmware and a local web-based control interface.
+- PlatformIO and Arduino IDE development workflows.
+
+## Repository structure
+
+| Module | Function |
+| --- | --- |
+| [Transmitter](emisor/) | Local web interface and LoRa transmission |
+| [Receiver](receptor/) | LoRa reception and UART output |
+| [Motor controller](motores/) | Motor control and sensor integration |
+
+## Technical documentation (Spanish)
 
 Sistema de control local: **página web → WiFi → ESP32 emisora → LoRa 433 MHz → ESP32 receptora → UART → ESP32 de motores**.
 
